@@ -1,0 +1,50 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js build output
+/.next/
+/out/
+/build
+
+# Environment files & secrets (CRITICAL: NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local backups & QA artifacts (keep local only)
+/legacy_backup/
+/qa_screenshots/
+/scratch/
+
+# Debug and runtime logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Vercel deployment metadata
+.vercel
+
+# TypeScript / temporary tooling cache
+*.tsbuildinfo
+next-env.d.ts
+
+# Legacy static website root files (archived in legacy_backup/)
+/index.html
+/about.html
+/work.html
+/resume.html
+/contact.html
+/project.html
+/favicon.ico
+/favicon.svg
+/assets/
+/css/
+/js/
