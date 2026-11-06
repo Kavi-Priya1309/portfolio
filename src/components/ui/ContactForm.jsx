@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import CrystalGlassButton from '@/components/ui/CrystalGlassButton';
 
 export default function ContactForm() {
+  const stageRef = useRef(null);
+  const formRef = useRef(null);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -14,7 +17,8 @@ export default function ContactForm() {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [serverNotice, setServerNotice] = useState(null);
+  const [isSent, setIsSent] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const validate = () => {
     const errs = {};
@@ -48,16 +52,99 @@ export default function ContactForm() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
-    if (serverNotice) setServerNotice(null);
+    if (errorMessage) setErrorMessage(null);
+  };
+
+  /**
+   * Shatters the contact form card into crystal pieces that fly outward,
+   * revealing the small theme-based "Thank you for connecting" card.
+   */
+  const shatterCard = () => {
+    const stage = stageRef.current;
+    const form = formRef.current;
+    if (!stage || !form) return;
+
+    // Check if user prefers reduced motion
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion) {
+      // 12 distinct polygon shards that tile across the entire rectangular card
+      const shardSpecs = [
+        // Top row
+        { clip: 'polygon(0% 0%, 36% 0%, 28% 28%, 0% 24%)', x: -100, y: -90, rot: -22, delay: 0 },
+        { clip: 'polygon(36% 0%, 72% 0%, 65% 26%, 28% 28%)', x: -10, y: -120, rot: 14, delay: 30 },
+        { clip: 'polygon(72% 0%, 100% 0%, 100% 28%, 65% 26%)', x: 105, y: -95, rot: 24, delay: 15 },
+        // Upper-mid row
+        { clip: 'polygon(0% 24%, 28% 28%, 32% 52%, 0% 50%)', x: -120, y: -15, rot: -18, delay: 40 },
+        { clip: 'polygon(28% 28%, 65% 26%, 50% 50%)', x: -15, y: -30, rot: -12, delay: 10 },
+        { clip: 'polygon(65% 26%, 100% 28%, 100% 50%, 68% 48%)', x: 120, y: -10, rot: 20, delay: 45 },
+        // Lower-mid row
+        { clip: 'polygon(0% 50%, 32% 52%, 26% 75%, 0% 72%)', x: -105, y: 35, rot: -15, delay: 50 },
+        { clip: 'polygon(28% 28%, 50% 50%, 68% 48%, 32% 52%)', x: 15, y: 25, rot: 16, delay: 20 },
+        { clip: 'polygon(50% 50%, 68% 48%, 100% 50%, 72% 75%)', x: 65, y: 20, rot: -14, delay: 35 },
+        // Bottom row
+        { clip: 'polygon(0% 72%, 26% 75%, 32% 100%, 0% 100%)', x: -90, y: 105, rot: -24, delay: 35 },
+        { clip: 'polygon(26% 75%, 72% 75%, 68% 100%, 32% 100%)', x: 10, y: 130, rot: 12, delay: 60 },
+        { clip: 'polygon(72% 75%, 100% 75%, 100% 100%, 68% 100%)', x: 95, y: 110, rot: 22, delay: 25 },
+      ];
+
+      // Clean up any old shards
+      stage.querySelectorAll('.contact-shard').forEach((s) => s.remove());
+
+      shardSpecs.forEach((spec) => {
+        const shardDiv = document.createElement('div');
+        shardDiv.className = 'contact-shard';
+        shardDiv.style.clipPath = spec.clip;
+        shardDiv.style.webkitClipPath = spec.clip;
+        shardDiv.style.setProperty('--shard-x', `${spec.x}px`);
+        shardDiv.style.setProperty('--shard-y', `${spec.y}px`);
+        shardDiv.style.setProperty('--shard-rotate', `${spec.rot}deg`);
+        shardDiv.style.setProperty('--shard-delay', `${spec.delay}ms`);
+        shardDiv.style.setProperty('--impact-x', '50%');
+        shardDiv.style.setProperty('--impact-y', '85%');
+
+        // Clone form into shard so it looks like the real card breaking
+        const clone = form.cloneNode(true);
+        clone.style.pointerEvents = 'none';
+        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        shardDiv.appendChild(clone);
+        stage.appendChild(shardDiv);
+      });
+
+      // Remove shards after animation finishes (720ms + 60ms delay)
+      setTimeout(() => {
+        stage.querySelectorAll('.contact-shard').forEach((s) => s.remove());
+      }, 850);
+    }
+
+    // Activate is-sent state: hides original form and reveals .contact-success card
+    setIsSent(true);
+
+    // After 3 to 5 seconds (4s), restore the "Let's talk" form card
+    setTimeout(() => {
+      setIsSent(false);
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        company_hp: '',
+      });
+      setErrors({});
+      setLoading(false);
+      setErrorMessage(null);
+    }, 4000);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (loading) return;
+    if (loading || isSent) return;
     if (!validate()) return;
 
     setLoading(true);
-    setServerNotice(null);
+    setErrorMessage(null);
 
     try {
       const response = await fetch('/api/contact', {
@@ -71,49 +158,54 @@ export default function ContactForm() {
       const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
-        setServerNotice({
-          type: 'success',
-          message: data.message || 'Your message has been sent successfully. Thank you!',
-        });
-        // Reset form ONLY on successful submission
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: '',
-          company_hp: '',
-        });
-        setErrors({});
+        // Trigger card shatter animation & show small theme-based success card
+        shatterCard();
       } else if (response.status === 400 && data.errors) {
         setErrors(data.errors);
-        setServerNotice({
-          type: 'error',
-          message: data.message || 'Please review the highlighted fields.',
-        });
+        setErrorMessage(data.message || 'Please review the highlighted fields.');
+        setLoading(false);
       } else if (response.status === 429) {
-        setServerNotice({
-          type: 'error',
-          message: data.message || 'Too many submissions. Please wait 10 minutes.',
-        });
+        setErrorMessage(data.message || 'Too many submissions. Please wait a few minutes.');
+        setLoading(false);
       } else {
-        setServerNotice({
-          type: 'error',
-          message: data.message || 'Something went wrong. Please try again later.',
-        });
+        setErrorMessage(data.message || 'Something went wrong. Please try again later.');
+        setLoading(false);
       }
     } catch (networkError) {
-      setServerNotice({
-        type: 'error',
-        message: 'Network connection error. Please check your internet connection and try again.',
-      });
-    } finally {
+      setErrorMessage(
+        'Network connection error. Please check your internet connection and try again.'
+      );
       setLoading(false);
     }
   };
 
   return (
-    <div className="contact-form-stage">
-      <form className="contact-form" onSubmit={handleSubmit} noValidate>
+    <div
+      ref={stageRef}
+      className={`contact-form-stage ${isSent ? 'is-sent' : ''}`}
+    >
+      {/* Small Theme-Based Success Card */}
+      <div
+        className="contact-success"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="contact-success-icon" aria-hidden="true">
+          ✦
+        </div>
+        <strong>Thank you for connecting!</strong>
+        <span>
+          Your message has been sent successfully. I’ll get back to you soon.
+        </span>
+      </div>
+
+      {/* The "Let's talk" Contact Form Card */}
+      <form
+        ref={formRef}
+        className="contact-form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         {/* Invisible honeypot field to block automated spam bots */}
         <div
           style={{
@@ -149,7 +241,7 @@ export default function ContactForm() {
               required
               placeholder="Your name"
               className={errors.name ? 'is-invalid' : ''}
-              disabled={loading}
+              disabled={loading || isSent}
             />
             {errors.name && (
               <span className="field-error is-visible" aria-live="polite">
@@ -169,7 +261,7 @@ export default function ContactForm() {
               required
               placeholder="your.email@example.com"
               className={errors.email ? 'is-invalid' : ''}
-              disabled={loading}
+              disabled={loading || isSent}
             />
             {errors.email && (
               <span className="field-error is-visible" aria-live="polite">
@@ -189,7 +281,7 @@ export default function ContactForm() {
             required
             placeholder="Project enquiry, role, or hello"
             className={errors.subject ? 'is-invalid' : ''}
-            disabled={loading}
+            disabled={loading || isSent}
           />
           {errors.subject && (
             <span className="field-error is-visible" aria-live="polite">
@@ -208,7 +300,7 @@ export default function ContactForm() {
             required
             placeholder="Tell me about your idea or opportunity..."
             className={errors.message ? 'is-invalid' : ''}
-            disabled={loading}
+            disabled={loading || isSent}
           />
           {errors.message && (
             <span className="field-error is-visible" aria-live="polite">
@@ -217,25 +309,18 @@ export default function ContactForm() {
           )}
         </label>
 
-        {serverNotice && (
+        {errorMessage && (
           <div
-            className={`contact-form-${serverNotice.type === 'success' ? 'success' : 'error'}`}
+            className="contact-form-error"
             role="alert"
             style={{
               display: 'block',
-              background:
-                serverNotice.type === 'success'
-                  ? 'rgba(185, 155, 234, 0.16)'
-                  : 'rgba(235, 87, 87, 0.14)',
-              borderColor:
-                serverNotice.type === 'success'
-                  ? 'rgba(185, 155, 234, 0.45)'
-                  : 'rgba(235, 87, 87, 0.45)',
-              color: serverNotice.type === 'success' ? 'var(--lav)' : '#ff9494',
+              background: 'rgba(235, 87, 87, 0.14)',
+              borderColor: 'rgba(235, 87, 87, 0.45)',
+              color: '#ff9494',
             }}
           >
-            {serverNotice.type === 'success' && <span style={{ marginRight: '6px' }}>✦</span>}
-            {serverNotice.message}
+            {errorMessage}
           </div>
         )}
 
@@ -243,7 +328,7 @@ export default function ContactForm() {
           type="submit"
           className={`button-crystal-glass--submit ${loading ? 'is-loading' : ''}`}
           id="contactSubmitBtn"
-          disabled={loading}
+          disabled={loading || isSent}
         >
           <span className="button-spinner" aria-hidden="true" />
           <span className="button-text">{loading ? 'Sending...' : 'Send message'}</span>
