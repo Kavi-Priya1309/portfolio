@@ -73,7 +73,7 @@ export default function Navbar() {
     indicator.style.opacity = '1';
   };
 
-  // Scrollspy on homepage
+  // Scrollspy & Active Section on Homepage
   useEffect(() => {
     if (pathname !== '/') {
       // If on sub-page, highlight the matching page link
@@ -88,25 +88,90 @@ export default function Navbar() {
     }
 
     const sectionIds = ['about', 'education', 'work', 'skills'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-            const linkEl = linksRef.current[entry.target.id];
-            if (linkEl) moveIndicator(linkEl);
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: 0.1 }
-    );
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const handleScrollSpy = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
 
-    return () => observer.disconnect();
+      // If near top hero section, clear active indicator
+      if (scrollY < 140) {
+        setActiveSection('');
+        moveIndicator(null);
+        return;
+      }
+
+      let active = null;
+      // Evaluate from bottom section to top section
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        // Section is in active reading view
+        if (rect.top <= windowHeight * 0.45 && rect.bottom >= 100) {
+          active = id;
+          break;
+        }
+      }
+
+      // If scrolled to the bottom of the page, ensure last section is active
+      if (scrollY + windowHeight >= docHeight - 50) {
+        active = sectionIds[sectionIds.length - 1];
+      }
+
+      setActiveSection(active || '');
+      if (active && linksRef.current[active]) {
+        moveIndicator(linksRef.current[active]);
+      } else if (!active) {
+        moveIndicator(null);
+      }
+    };
+
+    // Check hash on initial mount or hashchange (e.g. #work)
+    const checkHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (sectionIds.includes(hash)) {
+        setActiveSection(hash);
+        if (linksRef.current[hash]) {
+          moveIndicator(linksRef.current[hash]);
+          return true;
+        }
+      }
+      return false;
+    };
+
+    // Initial check on mount
+    const timer = setTimeout(() => {
+      if (!checkHash()) {
+        handleScrollSpy();
+      }
+    }, 120);
+
+    const onScroll = () => {
+      window.requestAnimationFrame(handleScrollSpy);
+    };
+
+    const onResize = () => {
+      handleScrollSpy();
+    };
+
+    const onHashChange = () => {
+      if (!checkHash()) {
+        handleScrollSpy();
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('hashchange', onHashChange);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, [pathname]);
 
   const navLinks = [
@@ -165,7 +230,13 @@ export default function Navbar() {
                 className={`nav-link ${isActive ? 'is-active' : ''}`}
                 ref={(el) => (linksRef.current[link.id] = el)}
                 onMouseEnter={(e) => moveIndicator(e.currentTarget)}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (pathname === '/' && link.href.startsWith('#')) {
+                    setActiveSection(link.id);
+                    moveIndicator(linksRef.current[link.id]);
+                  }
+                }}
               >
                 {link.label}
               </Link>

@@ -105,10 +105,28 @@ export default function ContactForm() {
         shardDiv.style.setProperty('--impact-x', '50%');
         shardDiv.style.setProperty('--impact-y', '85%');
 
-        // Clone form into shard so it looks like the real card breaking
+        // Clone form into shard with exact geometry so it looks like the real card breaking
         const clone = form.cloneNode(true);
         clone.style.pointerEvents = 'none';
+        clone.style.width = `${form.offsetWidth}px`;
+        clone.style.height = `${form.offsetHeight}px`;
+        clone.style.position = 'absolute';
+        clone.style.top = '0';
+        clone.style.left = '0';
+        clone.style.margin = '0';
+        clone.style.boxSizing = 'border-box';
+        clone.style.visibility = 'visible';
         clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+
+        // Copy input values into clone so shards visually show what the user typed
+        const origInputs = form.querySelectorAll('input, textarea');
+        const cloneInputs = clone.querySelectorAll('input, textarea');
+        origInputs.forEach((inp, idx) => {
+          if (cloneInputs[idx]) {
+            cloneInputs[idx].value = inp.value;
+          }
+        });
+
         shardDiv.appendChild(clone);
         stage.appendChild(shardDiv);
       });

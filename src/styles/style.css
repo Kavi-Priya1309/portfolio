@@ -1582,7 +1582,8 @@ body.dark .skills-gallery .skill-card__arrow {
 
 .contact-form-stage.is-sent .contact-success {
   opacity: 1;
-  transform: none
+  transform: none;
+  pointer-events: auto;
 }
 
 .contact-shard {
@@ -1616,7 +1617,8 @@ body.dark .skills-gallery .skill-card__arrow {
 
   .contact-form-stage.is-sent .contact-success {
     opacity: 1;
-    transform: none
+    transform: none;
+    pointer-events: auto;
   }
 }
 
@@ -3463,6 +3465,7 @@ body:not(.dark) .role-item--6 { color: #683582; }
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
 }
 
 .contact-success-icon {
