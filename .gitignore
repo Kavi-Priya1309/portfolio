@@ -12,6 +12,7 @@
 .env
 .env.*
 !.env.example
+.env.local
 *.pem
 
 # Local backups & QA artifacts (keep local only)

@@ -1,4 +1,7 @@
+import Image from 'next/image';
+import { ShieldCheck } from 'lucide-react';
 import ContactForm from '@/components/ui/ContactForm';
+import ContactChannels from '@/components/ui/ContactChannels';
 
 export const metadata = {
   title: 'Contact — Kavi Priya Mohan',
@@ -17,81 +20,68 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="contact-section section-pad" style={{ paddingTop: '160px', minHeight: '85vh' }}>
-      <div className="contact-section-heading">
-        <div className="section-label">
-          <span>05</span>
-          <span className="label-line" />
-          <span>Say hello</span>
-        </div>
-        <h1 className="display">
-          Let’s make<br />
-          <em>something good.</em>
-        </h1>
-      </div>
-
-      <div className="contact-layout">
-        <div className="contact-copy reveal">
-          <h3>
-            Let&apos;s create something <em>great</em> together.
-          </h3>
-          <p>
-            For project enquiries, collaborations, internships or full-time opportunities, feel free
-            to reach out directly.
-          </p>
-
-          <div className="contact-socials">
-            <a href="mailto:m.kavipriya1309@gmail.com" aria-label="Email Kavi Priya Mohan">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              <span>
-                <small>EMAIL</small>m.kavipriya1309@gmail.com
-              </span>
-              <b>↗</b>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/kavi-priya-mohan-258953281/"
-              rel="noreferrer"
-              target="_blank"
-              aria-label="Kavi Priya Mohan on LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 9v9M6 6v.01M10 18v-5a3 3 0 0 1 6 0v5m0-5v-1a3 3 0 0 1 6 0v6M10 9v9" />
-              </svg>
-              <span>
-                <small>LINKEDIN</small>Kavi Priya Mohan
-              </span>
-              <b>↗</b>
-            </a>
-
-            <a
-              href="https://github.com/Kavi-Priya1309"
-              rel="noreferrer"
-              target="_blank"
-              aria-label="Kavi Priya Mohan on GitHub"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6A4.7 4.7 0 0 1 5.7 4c-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1a4.7 4.7 0 0 1 1.3 3.3c0 4.6-2.8 5.7-5.5 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z" />
-              </svg>
-              <span>
-                <small>GITHUB</small>github.com/Kavi-Priya1309
-              </span>
-              <b>↗</b>
-            </a>
-          </div>
-
-          <div className="contact-location">
-            <span>BASED IN</span>
-            <strong>Puducherry, India · Open to remote &amp; on-site roles</strong>
+    <main id="top" tabIndex={-1} className="dreamy-subpage section-pad">
+      <div className="container">
+        <div className="dreamy-subpage__header">
+          <div>
+            <div className="section-label">
+              <span>05</span>
+              <span className="label-line" />
+              <span>Say hello</span>
+            </div>
+            <h1 className="dreamy-subpage__title">
+              Let&apos;s make
+              <br />
+              <em>something good.</em>
+            </h1>
+            <p className="dreamy-subpage__lede">
+              For project enquiries, collaborations, internships, or full-time software engineering
+              opportunities, reach out directly or send a message below.
+            </p>
           </div>
         </div>
 
-        <ContactForm />
+        <div className="dreamy-contact__layout">
+          <div>
+            <div className="dreamy-contact__invite-card">
+              <div className="dreamy-contact__avatar">
+                <Image
+                  src="/assets/images/contact_character_3d.webp"
+                  alt="3D character illustration of Kavi Priya Mohan ready to connect"
+                  width={120}
+                  height={120}
+                  priority
+                  className="dreamy-contact__avatar-img"
+                />
+              </div>
+              <div>
+                <h2>
+                  Let&apos;s create something <em>great</em> together.
+                </h2>
+                <p>
+                  Thoughtful web applications, clean APIs, and responsive user experiences built
+                  with care.
+                </p>
+              </div>
+            </div>
+
+            <ContactChannels />
+
+            <div className="dreamy-contact-page__note">
+              <strong>
+                <ShieldCheck size={15} style={{ verticalAlign: 'text-bottom', marginRight: '6px' }} aria-hidden="true" />
+                Direct &amp; Reliable Delivery
+              </strong>
+              Messages submitted here are securely stored and dispatched straight to my inbox.
+              Direct phone details remain available inside my downloadable resume PDF.
+            </div>
+          </div>
+
+          <div className="dreamy-contact__right">
+            <ContactForm />
+          </div>
+        </div>
       </div>
     </main>
   );
 }
-

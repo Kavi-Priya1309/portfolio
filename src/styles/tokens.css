@@ -1,0 +1,298 @@
+/* ==========================================================================
+   MIDNIGHT ATELIER — CENTRALIZED DESIGN SYSTEM TOKENS (PHASE 1)
+   Creative Direction: Dreamy Creative — Pastel 3D Digital Experience
+   Dual Independent Palettes: Warm Pearl Atelier (Light) & Midnight Plum (Dark)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Core Brand Palette
+     ------------------------------------------------------------------------ */
+  --palette-lavender: #e8ddf8;
+  --palette-lavender-rich: #b99bea;
+  --palette-lavender-bright: #cbb4f5;
+  --palette-lilac: #cdb8e8;
+  --palette-blush: #f8dce8;
+  --palette-blush-rich: #eca9cb;
+  --palette-rose: #d98eae;
+  --palette-peach: #fbe8d8;
+  --palette-pearl: #fff9f3;
+  --palette-cream: #fff8f0;
+  --palette-violet: #7c58b8;
+  --palette-plum-deep: #2e1f3f;
+  --palette-plum: #392b4a;
+  --palette-plum-muted: #5d486e;
+  --palette-midnight: #120b1c;
+  --palette-midnight-surface: #1d132b;
+  --palette-midnight-elevated: #291c3b;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Surfaces & Colors — Light Theme ("Warm Pearl Atelier")
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--palette-pearl);
+  --bg-canvas-alt: #f7effc;
+  --bg-elevated: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(255, 250, 246, 0.86);
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-pill: rgba(232, 221, 248, 0.56);
+  --surface-pill-active: rgba(255, 255, 255, 0.96);
+
+  --border-subtle: rgba(196, 170, 228, 0.36);
+  --border-strong: rgba(176, 145, 218, 0.58);
+  --border-glow: rgba(217, 142, 174, 0.42);
+
+  --text-primary: var(--palette-plum-deep);
+  --text-secondary: var(--palette-plum-muted);
+  --text-muted: #766188;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #6f49ac;
+  --accent-secondary: #a63f72;
+  --accent-soft: var(--palette-lavender);
+  --accent-blush: var(--palette-blush);
+  --accent-peach: var(--palette-peach);
+
+  /* ------------------------------------------------------------------------
+     3. Glassmorphism & Atmospheric Shadows — Light Theme
+     ------------------------------------------------------------------------ */
+  --glass-blur: 18px;
+  --glass-blur-heavy: 24px;
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(248, 220, 232, 0.28) 50%,
+    rgba(232, 221, 248, 0.34) 100%
+  );
+
+  --shadow-sm: 0 4px 16px rgba(176, 134, 186, 0.10), 0 1px 4px rgba(46, 31, 63, 0.04);
+  --shadow-md: 0 14px 36px rgba(176, 134, 186, 0.14), 0 4px 14px rgba(46, 31, 63, 0.05);
+  --shadow-lg: 0 24px 60px rgba(176, 134, 186, 0.18), 0 8px 24px rgba(46, 31, 63, 0.06);
+  --shadow-nav: 0 12px 34px rgba(182, 140, 194, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-glow: 0 10px 28px rgba(185, 155, 234, 0.32);
+
+  /* ------------------------------------------------------------------------
+     4. Typography System & Fluid Scales
+     ------------------------------------------------------------------------ */
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+
+  --text-hero: clamp(2.55rem, 5.1vw, 4.75rem);
+  --text-display: clamp(2rem, 3.8vw, 3.35rem);
+  --text-h2: clamp(1.65rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.18rem, 1.6vw, 1.48rem);
+  --text-lede: clamp(1.05rem, 1.35vw, 1.25rem);
+  --text-body: clamp(0.95rem, 1vw, 1.04rem);
+  --text-sm: 0.875rem;
+  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  --leading-tight: 1.06;
+  --leading-snug: 1.24;
+  --leading-body: 1.65;
+  --tracking-tight: -0.032em;
+  --tracking-mono: 0.1em;
+
+  /* ------------------------------------------------------------------------
+     5. Layout, Containers, Section Spacing & Header Clearance
+     Breakpoints Reference:
+     - Desktop Wide: 1440px | Laptop Standard: 1366px | Small Laptop: 1024px
+     - Tablet: 768px | Large Mobile: 430px | Compact Mobile: 375px
+     ------------------------------------------------------------------------ */
+  --container-max: 1260px;
+  --container-narrow: 940px;
+  --container-prose: 720px;
+
+  --nav-height: 62px;
+  --nav-top: 16px;
+  --nav-clearance: 106px;
+
+  --section-pad-x: clamp(20px, 6vw, 88px);
+  --section-pad-y: 52px;
+  --hero-pad-top: var(--nav-clearance);
+  --hero-pad-bottom: 48px;
+  --subpage-pad-top: 108px;
+  --subpage-pad-bottom: 60px;
+  --label-heading-gap: 14px;
+  --heading-content-gap: 28px;
+  --card-padding-lg: 32px;
+  --card-padding-md: 24px;
+  --card-padding-sm: 18px;
+  --grid-gap: 24px;
+  --section-scroll-margin: 102px;
+
+  /* ------------------------------------------------------------------------
+     6. Radii, Motion Curves & Layering
+     ------------------------------------------------------------------------ */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  --dur-fast: 200ms;
+  --dur-med: 380ms;
+  --dur-slow: 680ms;
+  --dur-float: 6.5s;
+
+  --ease-dreamy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-drawer: 55;
+  --z-header: 60;
+  --z-cursor: 90;
+  --z-preloader: 99999;
+
+  /* ------------------------------------------------------------------------
+     7. Legacy Variable Bridges (Incremental Phase 2–3 Compatibility)
+     ------------------------------------------------------------------------ */
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --paper: var(--bg-canvas);
+  --soft-lavender: var(--palette-lavender);
+  --blush-pink: var(--palette-blush);
+  --pale-peach: var(--palette-peach);
+  --warm-cream: var(--palette-cream);
+  --muted-lilac: var(--palette-lilac);
+  --rose-accent: var(--palette-rose);
+  --pink: var(--palette-blush);
+  --rose: var(--palette-rose);
+  --lav: var(--palette-lavender);
+  --lilac: var(--palette-lilac);
+  --line: var(--border-subtle);
+  --shadow: var(--shadow-md);
+  --card-bg: var(--surface-card);
+  --card-border: var(--border-subtle);
+  --sans: var(--font-sans);
+  --display: var(--font-display);
+  --mono: var(--font-mono);
+}
+
+/* ==========================================================================
+   Independent Dark Theme Palette ("Midnight Plum Velvet")
+   Applies cleanly via html.dark, body.dark, or [data-theme="dark"]
+   ========================================================================== */
+html.dark,
+body.dark,
+[data-theme="dark"] {
+  --bg-canvas: #140d20;
+  --bg-canvas-alt: #1d142c;
+  --bg-elevated: #281c3a;
+  --surface-glass: rgba(34, 24, 50, 0.70);
+  --surface-glass-strong: rgba(30, 20, 45, 0.84);
+  --surface-card: rgba(43, 31, 61, 0.82);
+  --surface-pill: rgba(48, 35, 68, 0.72);
+  --surface-pill-active: rgba(185, 155, 234, 0.22);
+
+  --border-subtle: rgba(185, 155, 234, 0.20);
+  --border-strong: rgba(203, 180, 245, 0.42);
+  --border-glow: rgba(236, 169, 203, 0.36);
+
+  --text-primary: #faf4ff;
+  --text-secondary: #d5c6e4;
+  --text-muted: #9e8cb6;
+  --text-on-accent: #181026;
+
+  --accent-primary: #c4a7f2;
+  --accent-secondary: #f2b4d2;
+  --accent-soft: rgba(185, 155, 234, 0.20);
+  --accent-blush: rgba(236, 169, 203, 0.20);
+  --accent-peach: rgba(251, 232, 216, 0.14);
+
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(199, 172, 242, 0.10) 50%,
+    rgba(236, 169, 203, 0.08) 100%
+  );
+
+  --shadow-sm: 0 6px 18px rgba(7, 3, 14, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-md: 0 18px 44px rgba(7, 3, 14, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-lg: 0 28px 68px rgba(5, 2, 12, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-nav: 0 14px 38px rgba(6, 2, 12, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-glow: 0 10px 32px rgba(185, 155, 234, 0.34);
+
+  /* Legacy dark overrides for existing Phase 2–3 sections */
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --paper: #191224;
+  --line: #4e3c5d;
+  --shadow: var(--shadow-md);
+  --card-bg: var(--surface-card);
+  --card-border: var(--border-subtle);
+}
+
+/* ==========================================================================
+   Responsive Design System Token Scaling
+   ========================================================================== */
+@media (max-width: 1366px) {
+  :root {
+    --container-max: 1180px;
+    --nav-clearance: 102px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-pad-y: 40px;
+    --section-pad-x: clamp(18px, 5vw, 52px);
+    --nav-clearance: 94px;
+    --hero-pad-top: var(--nav-clearance);
+    --hero-pad-bottom: 38px;
+    --subpage-pad-top: 96px;
+    --subpage-pad-bottom: 48px;
+    --label-heading-gap: 12px;
+    --heading-content-gap: 24px;
+    --card-padding-lg: 24px;
+    --card-padding-md: 20px;
+    --card-padding-sm: 16px;
+    --grid-gap: 20px;
+    --section-scroll-margin: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 58px;
+    --nav-top: 12px;
+    --nav-clearance: 86px;
+    --hero-pad-top: var(--nav-clearance);
+    --hero-pad-bottom: 32px;
+    --section-pad-y: 34px;
+    --heading-content-gap: 20px;
+    --subpage-pad-top: 90px;
+    --section-scroll-margin: 82px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-pad-y: 28px;
+    --section-pad-x: 20px;
+    --hero-pad-bottom: 28px;
+    --label-heading-gap: 10px;
+    --heading-content-gap: 18px;
+    --card-padding-lg: 20px;
+    --card-padding-md: 16px;
+    --card-padding-sm: 14px;
+    --grid-gap: 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --section-pad-x: 16px;
+    --nav-clearance: 84px;
+    --hero-pad-top: var(--nav-clearance);
+    --subpage-pad-top: 84px;
+    --section-scroll-margin: 78px;
+  }
+}

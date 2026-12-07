@@ -1,6 +1,10 @@
 import { DM_Sans, Manrope, DM_Mono, Playfair_Display } from 'next/font/google';
+import '@/styles/tokens.css';
+import '@/styles/foundation.css';
 import '@/styles/preloader.css';
 import '@/styles/style.css';
+import '@/styles/sections.css';
+import '@/styles/subpages.css';
 
 import ThemeScript from '@/components/layout/ThemeScript';
 import Navbar from '@/components/layout/Navbar';
@@ -10,6 +14,8 @@ import DarkRaysCanvas from '@/components/animations/DarkRaysCanvas';
 import AtelierPreloader from '@/components/animations/AtelierPreloader';
 import AuraCursor from '@/components/animations/AuraCursor';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import SubpageMotion from '@/components/animations/SubpageMotion';
+import CardTiltMotion from '@/components/animations/CardTiltMotion';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -83,9 +89,9 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/images/hero_character_3d.png',
-        width: 520,
-        height: 520,
+        url: '/assets/images/hero_character_3d.webp',
+        width: 780,
+        height: 780,
         alt: 'Midnight Atelier — Kavi Priya Mohan',
       },
     ],
@@ -95,7 +101,7 @@ export const metadata = {
     title: 'Kavi Priya Mohan — Full Stack Developer & UI/UX Designer',
     description:
       'Midnight Atelier — Personal portfolio of Kavi Priya Mohan. Building responsive, thoughtful digital experiences with creativity and code.',
-    images: ['/assets/images/hero_character_3d.png'],
+    images: ['/assets/images/hero_character_3d.webp'],
   },
   robots: {
     index: true,
@@ -120,11 +126,21 @@ export default function RootLayout({ children }) {
         <ThemeScript />
       </head>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement.classList.contains('dark');if(d){document.body.classList.add('dark');document.body.setAttribute('data-theme','dark');}else{document.body.classList.remove('dark');document.body.setAttribute('data-theme','light');}}catch(e){}})();`,
+          }}
+        />
+        <a href="#top" className="skip-link">
+          Skip to content
+        </a>
         <AtelierPreloader />
         <PageWash />
         <DarkRaysCanvas />
         <AuraCursor />
         <ScrollReveal />
+        <SubpageMotion />
+        <CardTiltMotion />
         <Navbar />
         {children}
         <Footer />

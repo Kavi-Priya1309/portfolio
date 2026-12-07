@@ -1,45 +1,39 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 
 export default function CrystalGlassButton({
   children,
   className = '',
   type = 'button',
   disabled = false,
+  href,
+  external = false,
   onClick,
   ...props
 }) {
-  const btnRef = useRef(null);
+  const elRef = useRef(null);
 
   const onPointerMove = (e) => {
-    const btn = btnRef.current;
-    if (!btn) return;
-    const rect = btn.getBoundingClientRect();
+    const el = elRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    btn.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
-    btn.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+    el.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
+    el.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
   };
 
   const onPointerLeave = () => {
-    const btn = btnRef.current;
-    if (!btn) return;
-    btn.style.setProperty('--mouse-x', '50%');
-    btn.style.setProperty('--mouse-y', '30%');
+    const el = elRef.current;
+    if (!el) return;
+    el.style.setProperty('--mouse-x', '50%');
+    el.style.setProperty('--mouse-y', '30%');
   };
 
-  return (
-    <button
-      ref={btnRef}
-      type={type}
-      className={`button-crystal-glass ${className}`}
-      disabled={disabled}
-      onClick={onClick}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      {...props}
-    >
+  const innerContent = (
+    <>
       <span className="crystal-sheen" aria-hidden="true" />
       <span className="crystal-glint crystal-glint--tl" aria-hidden="true">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -52,7 +46,53 @@ export default function CrystalGlassButton({
         </svg>
       </span>
       {children}
+    </>
+  );
+
+  if (href) {
+    if (external) {
+      return (
+        <a
+          ref={elRef}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`button-crystal-glass ${className}`}
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+          {...props}
+        >
+          {innerContent}
+        </a>
+      );
+    }
+
+    return (
+      <Link
+        ref={elRef}
+        href={href}
+        className={`button-crystal-glass ${className}`}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
+        {...props}
+      >
+        {innerContent}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      ref={elRef}
+      type={type}
+      className={`button-crystal-glass ${className}`}
+      disabled={disabled}
+      onClick={onClick}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      {...props}
+    >
+      {innerContent}
     </button>
   );
 }
-

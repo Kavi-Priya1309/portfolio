@@ -31,6 +31,8 @@ export async function connectToDatabase() {
     const opts = {
       bufferCommands: false,
       serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+      family: 4,
     };
 
     cached.promise = mongoose.connect(uri, opts).then((mongooseInstance) => {

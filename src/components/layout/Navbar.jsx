@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar() {
   const [isDark, setIsDark] = useState(false);
@@ -11,47 +12,95 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const pathname = usePathname();
 
+  const headerRef = useRef(null);
   const navPillRef = useRef(null);
   const indicatorRef = useRef(null);
   const linksRef = useRef({});
 
-  // Sync theme with localStorage & document.body
+  // Sync theme with localStorage & document classes without flash
   useEffect(() => {
-    const isBodyDark = document.body.classList.contains('dark');
-    setIsDark(isBodyDark);
-
-    const handleThemeChange = () => {
-      setIsDark(document.body.classList.contains('dark'));
+    const syncState = () => {
+      const dark =
+        document.documentElement.classList.contains('dark') ||
+        document.body.classList.contains('dark');
+      document.body.classList.toggle('dark', dark);
+      document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
+      setIsDark(dark);
     };
-
-    window.addEventListener('themechange', handleThemeChange);
-    return () => window.removeEventListener('themechange', handleThemeChange);
+    syncState();
+    window.addEventListener('themechange', syncState);
+    return () => window.removeEventListener('themechange', syncState);
   }, []);
 
   const toggleTheme = () => {
-    const nextDark = !document.body.classList.contains('dark');
-    if (nextDark) {
-      document.body.classList.add('dark');
-      localStorage.setItem('midnight-theme', 'dark');
+    const applyTheme = () => {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      const root = document.documentElement;
+      if (nextDark) {
+        root.classList.add('dark');
+        root.setAttribute('data-theme', 'dark');
+        document.body.classList.add('dark');
+        document.body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('midnight-theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        root.setAttribute('data-theme', 'light');
+        document.body.classList.remove('dark');
+        document.body.setAttribute('data-theme', 'light');
+        localStorage.setItem('midnight-theme', 'light');
+      }
+      setIsDark(nextDark);
+      window.dispatchEvent(new Event('themechange'));
+    };
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (
+      typeof document !== 'undefined' &&
+      typeof document.startViewTransition === 'function' &&
+      !reducedMotion
+    ) {
+      const vt = document.startViewTransition(applyTheme);
+      vt.updateCallbackDone?.catch(() => {});
+      vt.ready?.catch(() => {});
+      vt.finished?.catch(() => {});
     } else {
-      document.body.classList.remove('dark');
-      localStorage.setItem('midnight-theme', 'light');
+      applyTheme();
     }
-    setIsDark(nextDark);
-    window.dispatchEvent(new Event('themechange'));
   };
+
+  // Close mobile drawer on Escape or outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen]);
 
   // Scrolled state
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Move indicator helper
   const moveIndicator = (target) => {
     const navPill = navPillRef.current;
     const indicator = indicatorRef.current;
@@ -64,8 +113,8 @@ export default function Navbar() {
 
     const pillRect = navPill.getBoundingClientRect();
     const targetRect = target.getBoundingClientRect();
-    const x = targetRect.left - pillRect.left;
-    const y = targetRect.top - pillRect.top;
+    const x = targetRect.left - pillRect.left - navPill.clientLeft;
+    const y = targetRect.top - pillRect.top - navPill.clientTop;
 
     indicator.style.width = `${targetRect.width}px`;
     indicator.style.height = `${targetRect.height}px`;
@@ -73,62 +122,88 @@ export default function Navbar() {
     indicator.style.opacity = '1';
   };
 
-  // Scrollspy & Active Section on Homepage
+  const navLinks = useMemo(
+    () => [
+      { label: 'About', href: pathname === '/' ? '#about' : '/about', id: 'about' },
+      { label: 'Experience', href: pathname === '/' ? '#experience' : '/#experience', id: 'experience' },
+      { label: 'Education', href: pathname === '/' ? '#education' : '/#education', id: 'education' },
+      { label: 'Work', href: pathname === '/' ? '#work' : '/work', id: 'work' },
+      { label: 'Skills', href: pathname === '/' ? '#skills' : '/#skills', id: 'skills' },
+      { label: 'Resume', href: '/resume', id: 'resume' },
+    ],
+    [pathname]
+  );
+
+  // Scrollspy & active subpage sync
   useEffect(() => {
     if (pathname !== '/') {
-      // If on sub-page, highlight the matching page link
-      const matchingKey = pathname.replace('/', '');
-      const targetEl = linksRef.current[matchingKey];
-      if (targetEl) {
-        moveIndicator(targetEl);
+      const matched = navLinks.find(
+        (link) => pathname === `/${link.id}` || pathname.startsWith(`/${link.id}/`)
+      );
+      if (matched && linksRef.current[matched.id]) {
+        setActiveSection(matched.id);
+        moveIndicator(linksRef.current[matched.id]);
       } else {
+        setActiveSection('');
         moveIndicator(null);
       }
-      return;
+
+      const onResize = () => {
+        if (matched && linksRef.current[matched.id]) {
+          moveIndicator(linksRef.current[matched.id]);
+        }
+      };
+      window.addEventListener('resize', onResize, { passive: true });
+      return () => window.removeEventListener('resize', onResize);
     }
 
-    const sectionIds = ['about', 'education', 'work', 'skills'];
+    const sectionIds = ['about', 'experience', 'education', 'work', 'skills'];
 
     const handleScrollSpy = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
 
-      // If near top hero section, clear active indicator
-      if (scrollY < 140) {
+      if (scrollY < 120) {
         setActiveSection('');
         moveIndicator(null);
         return;
       }
 
+      const focalLine = Math.min(180, windowHeight * 0.25);
       let active = null;
-      // Evaluate from bottom section to top section
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
+
+      for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        // Section is in active reading view
-        if (rect.top <= windowHeight * 0.45 && rect.bottom >= 100) {
+        if (rect.top <= focalLine && rect.bottom > focalLine) {
           active = id;
           break;
         }
       }
 
-      // If scrolled to the bottom of the page, ensure last section is active
-      if (scrollY + windowHeight >= docHeight - 50) {
-        active = sectionIds[sectionIds.length - 1];
+      if (!active) {
+        let maxVisible = 0;
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          const visibleH = Math.max(0, Math.min(windowHeight, rect.bottom) - Math.max(0, rect.top));
+          if (visibleH > maxVisible) {
+            maxVisible = visibleH;
+            active = id;
+          }
+        }
       }
 
       setActiveSection(active || '');
       if (active && linksRef.current[active]) {
         moveIndicator(linksRef.current[active]);
-      } else if (!active) {
+      } else {
         moveIndicator(null);
       }
     };
 
-    // Check hash on initial mount or hashchange (e.g. #work)
     const checkHash = () => {
       const hash = window.location.hash.replace('#', '');
       if (sectionIds.includes(hash)) {
@@ -141,25 +216,16 @@ export default function Navbar() {
       return false;
     };
 
-    // Initial check on mount
     const timer = setTimeout(() => {
       if (!checkHash()) {
         handleScrollSpy();
       }
-    }, 120);
+    }, 100);
 
-    const onScroll = () => {
-      window.requestAnimationFrame(handleScrollSpy);
-    };
-
-    const onResize = () => {
-      handleScrollSpy();
-    };
-
+    const onScroll = () => window.requestAnimationFrame(handleScrollSpy);
+    const onResize = () => handleScrollSpy();
     const onHashChange = () => {
-      if (!checkHash()) {
-        handleScrollSpy();
-      }
+      if (!checkHash()) handleScrollSpy();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -172,30 +238,13 @@ export default function Navbar() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('hashchange', onHashChange);
     };
-  }, [pathname]);
-
-  const navLinks = [
-    { label: 'About', href: pathname === '/' ? '#about' : '/about', id: 'about' },
-    { label: 'Education', href: pathname === '/' ? '#education' : '/#education', id: 'education' },
-    { label: 'Work', href: pathname === '/' ? '#work' : '/work', id: 'work' },
-    { label: 'Skills', href: pathname === '/' ? '#skills' : '/#skills', id: 'skills' },
-    { label: 'Resume', href: '/resume', id: 'resume' },
-  ];
+  }, [pathname, navLinks]);
 
   return (
-    <header className={`site-header ${scrolled ? 'scrolled' : ''}`} data-header>
+    <header ref={headerRef} className={`site-header ${scrolled ? 'scrolled' : ''}`} data-header>
       <Link href="/" className="wordmark" aria-label="Kavi Priya Mohan home">
         <span>KP</span> Kavi Priya Mohan
       </Link>
-
-      <button
-        className="menu-toggle"
-        aria-expanded={menuOpen}
-        aria-controls="site-nav"
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        Menu <span className="menu-icon">{menuOpen ? '−' : '+'}</span>
-      </button>
 
       <nav
         id="site-nav"
@@ -207,7 +256,14 @@ export default function Navbar() {
           data-nav-pill
           ref={navPillRef}
           onMouseLeave={() => {
-            const currentEl = linksRef.current[activeSection] || (pathname !== '/' && linksRef.current[pathname.replace('/', '')]);
+            const currentEl =
+              linksRef.current[activeSection] ||
+              (pathname !== '/' &&
+                linksRef.current[
+                navLinks.find(
+                  (l) => pathname === `/${l.id}` || pathname.startsWith(`/${l.id}/`)
+                )?.id
+                ]);
             moveIndicator(currentEl || null);
           }}
         >
@@ -216,12 +272,13 @@ export default function Navbar() {
             aria-hidden="true"
             data-nav-indicator
             ref={indicatorRef}
-          ></span>
+          />
 
           {navLinks.map((link) => {
             const isActive =
               (pathname === '/' && activeSection === link.id) ||
-              (pathname !== '/' && pathname.startsWith(`/${link.id}`));
+              (pathname !== '/' &&
+                (pathname === `/${link.id}` || pathname.startsWith(`/${link.id}/`)));
 
             return (
               <Link
@@ -249,20 +306,34 @@ export default function Navbar() {
           className="nav-cta"
           onClick={() => setMenuOpen(false)}
         >
-          Let&apos;s talk <span>↗</span>
+          Let&apos;s talk <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
         </Link>
       </nav>
 
-      <button
-        className="theme-toggle"
-        type="button"
-        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-        data-theme-toggle
-        onClick={toggleTheme}
-      >
-        {isDark ? '☼' : '◐'}
-      </button>
+      <div className="header-controls">
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span>Menu</span>
+          {menuOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
+        </button>
+
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          data-theme-toggle
+          onClick={toggleTheme}
+        >
+          {isDark ? <Sun size={17} strokeWidth={2} aria-hidden="true" /> : <Moon size={17} strokeWidth={2} aria-hidden="true" />}
+        </button>
+      </div>
     </header>
   );
 }
-

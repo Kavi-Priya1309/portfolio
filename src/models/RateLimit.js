@@ -49,54 +49,67 @@ export async function checkRateLimit(
     const now = new Date();
     const cutoff = new Date(now.getTime() - windowMs);
 
-    // 1. Ensure a base document exists for this IP (atomic upsert)
-    await RateLimit.updateOne(
-      { ip },
-      {
-        $setOnInsert: { ip, timestamps: [] },
-        $set: { lastActive: now },
-      },
-      { upsert: true }
-    );
-
-    // 2. Atomically filter out timestamps older than the sliding window cutoff
-    await RateLimit.updateOne(
-      { ip },
-      { $pull: { timestamps: { $lt: cutoff } } }
-    );
-
-    // 3. Atomically check and push timestamp if below maxAttempts
-    // `timestamps.${maxAttempts - 1}` checks if the array already has maxAttempts elements
-    const limitIndex = `timestamps.${maxAttempts - 1}`;
+    // Single atomic pipeline upsert: prunes expired timestamps and pushes `now` only if below limit
     const updated = await RateLimit.findOneAndUpdate(
-      {
-        ip,
-        [limitIndex]: { $exists: false },
-      },
-      {
-        $push: { timestamps: now },
-        $set: { lastActive: now },
-      },
-      { new: true }
-    );
+      { ip },
+      [
+        {
+          $set: {
+            ip,
+            lastActive: now,
+            activeTimestamps: {
+              $filter: {
+                input: { $ifNull: ['$timestamps', []] },
+                as: 'ts',
+                cond: { $gte: ['$$ts', cutoff] },
+              },
+            },
+          },
+        },
+        {
+          $set: {
+            wasAllowed: { $lt: [{ $size: '$activeTimestamps' }, maxAttempts] },
+            timestamps: {
+              $cond: [
+                { $lt: [{ $size: '$activeTimestamps' }, maxAttempts] },
+                { $concatArrays: ['$activeTimestamps', [now]] },
+                '$activeTimestamps',
+              ],
+            },
+          },
+        },
+        { $unset: 'activeTimestamps' },
+      ],
+      { upsert: true, new: true }
+    ).lean();
 
-    if (updated) {
-      const activeCount = updated.timestamps.length;
+    if (updated && updated.timestamps) {
+      const withinLimit = updated.timestamps.length <= maxAttempts &&
+        updated.timestamps[updated.timestamps.length - 1]?.getTime?.() === now.getTime();
+      if (withinLimit) {
+        return {
+          allowed: true,
+          remaining: Math.max(0, maxAttempts - updated.timestamps.length),
+          resetInSeconds: Math.ceil(windowMs / 1000),
+        };
+      }
+
+      const earliest = updated.timestamps[0];
+      const resetInSeconds = earliest
+        ? Math.max(1, Math.ceil((new Date(earliest).getTime() + windowMs - now.getTime()) / 1000))
+        : Math.ceil(windowMs / 1000);
       return {
-        allowed: true,
-        remaining: Math.max(0, maxAttempts - activeCount),
-        resetInSeconds: Math.ceil(windowMs / 1000),
+        allowed: false,
+        remaining: 0,
+        resetInSeconds,
       };
     }
 
-    // Over limit: calculate precise remaining cooldown from earliest active timestamp
-    const existing = await RateLimit.findOne({ ip });
-    let resetInSeconds = Math.ceil(windowMs / 1000);
-    if (existing && existing.timestamps && existing.timestamps.length > 0) {
-      const earliest = existing.timestamps[0];
-      const expiryTime = new Date(earliest).getTime() + windowMs;
-      resetInSeconds = Math.max(1, Math.ceil((expiryTime - now.getTime()) / 1000));
-    }
+    return {
+      allowed: true,
+      remaining: Math.max(0, maxAttempts - 1),
+      resetInSeconds: Math.ceil(windowMs / 1000),
+    };
 
     return {
       allowed: false,

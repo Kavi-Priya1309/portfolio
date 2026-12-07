@@ -1,5 +1,16 @@
 'use client';
 
+import Link from 'next/link';
+import { FileDown, Printer, ArrowUpRight, Mail } from 'lucide-react';
+import CrystalGlassButton from '@/components/ui/CrystalGlassButton';
+import {
+  profileIdentity,
+  verifiedSkillGroups,
+  verifiedCoreStrengths,
+  verifiedAreasOfInterest,
+} from '@/lib/portfolioData';
+import { projectsList } from '@/lib/projectsData';
+
 export default function ResumePage() {
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
@@ -8,240 +19,170 @@ export default function ResumePage() {
   };
 
   return (
-    <>
-      <style jsx global>{`
-        @media print {
-          .site-header,
-          .dark-rays,
-          .page-wash,
-          .theme-toggle,
-          .menu-toggle,
-          .resume-contact a,
-          .site-footer,
-          .resume-cta-wrap {
-            display: none !important;
-          }
-          body {
-            background: #fff !important;
-            color: #000 !important;
-          }
-          .resume-page {
-            padding-top: 20px !important;
-          }
-          .resume-entry {
-            border: 1px solid #ddd !important;
-            box-shadow: none !important;
-          }
-        }
-      `}</style>
+    <main id="top" tabIndex={-1} className="dreamy-subpage section-pad">
+      <div className="container">
+        <div className="dreamy-subpage__header">
+          <div>
+            <div className="section-label">
+              <span>04</span>
+              <span className="label-line" />
+              <span>Resume · {profileIdentity.name}</span>
+            </div>
+            <h1 className="dreamy-subpage__title">
+              Full stack developer
+              <br />
+              <em>with a designer&apos;s eye.</em>
+            </h1>
+          </div>
 
-      <main className="section-pad resume-page" style={{ paddingTop: '160px', minHeight: '90vh' }}>
-        <div className="section-label">
-          <span>Resume</span>
-          <span className="label-line" />
-          <span>Kavi Priya Mohan</span>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '20px',
-            margin: '45px 0 25px',
-          }}
-        >
-          <h1 className="display reveal" style={{ margin: 0 }}>
-            Full stack developer<br />
-            <em>with a designer’s eye.</em>
-          </h1>
-
-          <div className="resume-cta-wrap reveal">
-            <a
-              href="/assets/docs/Kavi_Priya_Mohan_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button-crystal-glass"
+          <div className="dreamy-resume__actions">
+            <CrystalGlassButton
+              href={profileIdentity.resumePdf}
+              external
               id="resumeDownloadBtn"
-              role="button"
-              aria-label="Open Kavi Priya Mohan Resume PDF in new tab"
+              aria-label="Download or view Kavi Priya Mohan Resume PDF in a new tab"
             >
-              <span className="crystal-sheen" aria-hidden="true" />
-              <span className="crystal-glint crystal-glint--tl" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-                </svg>
-              </span>
-              <span className="crystal-glint crystal-glint--br" aria-hidden="true">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-                </svg>
-              </span>
-              <span className="crystal-text">View My Career Snapshot</span>
-              <span className="crystal-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
+              <FileDown size={16} className="crystal-icon" aria-hidden="true" />
+              <span className="crystal-text">Download / View Resume PDF</span>
+              <ArrowUpRight size={15} className="crystal-arrow" aria-hidden="true" />
+            </CrystalGlassButton>
 
             <button
               type="button"
-              className="resume-print-link"
+              className="dreamy-resume__print-btn"
               onClick={handlePrint}
-              title="Print HTML web version"
-              aria-label="Open print dialog for web resume"
-            />
+              aria-label="Print web resume"
+            >
+              <Printer size={15} aria-hidden="true" />
+              <span>Print Web Resume</span>
+            </button>
           </div>
         </div>
 
-        <p className="resume-summary reveal">
-          MCA graduate with practical experience in full-stack web development and UI/UX design through
-          industry internships and academic projects. Skilled in React.js, JavaScript, HTML5, CSS3,
-          Node.js, databases, REST APIs, authentication, Figma and Python-based AI applications.
-        </p>
-
-        <div className="resume-grid">
-          <section className="reveal">
-            <h2 className="resume-heading">Internship</h2>
-            <div className="resume-entry">
-              <span className="card-kicker">Full Stack Developer Intern</span>
-              <h3>MedTrack Healthcare Application</h3>
-              <p>
-                Developed responsive interfaces, integrated REST APIs, supported authentication and
-                database operations, and contributed to OCR-based medical report workflows, testing
-                and debugging.
-              </p>
+        <section className="dreamy-resume__summary" aria-label="Professional Summary">
+          <div className="dreamy-resume__summary-top">
+            <strong>
+              {profileIdentity.name} · {profileIdentity.location}
+            </strong>
+            <div className="dreamy-resume__links">
+              <a href={`mailto:${profileIdentity.email}`}>
+                <Mail size={13} aria-hidden="true" />
+                <span>{profileIdentity.email}</span>
+              </a>
+              <a href={profileIdentity.github} target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a href={profileIdentity.linkedin} target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
+          </div>
 
-            <div className="resume-entry">
-              <span className="card-kicker">UI/UX Design Intern</span>
-              <h3>Zaalima Development</h3>
-              <p>
-                Worked on user interface design, interactive prototypes, user-centered layouts and
-                visual consistency for digital product experiences using Figma and modern design
-                principles.
-              </p>
-            </div>
-          </section>
-
-          <section className="reveal">
-            <h2 className="resume-heading">Education</h2>
-            <div className="resume-entry">
-              <span className="card-kicker">Completed · Post Graduation</span>
-              <h3>Master of Computer Applications</h3>
-              <p>
-                <strong>Puducherry Technological University</strong>
-                <br />
-                Specialized in advanced web engineering, cloud-native backend systems, and database
-                architecture.
-              </p>
-            </div>
-
-            <div className="resume-entry">
-              <span className="card-kicker">2021–2024 · CGPA 7.2</span>
-              <h3>Bachelor of Computer Applications</h3>
-              <p>
-                <strong>Indira Gandhi College of Arts and Science</strong>
-                <br />
-                Core computer science fundamentals, data structures, algorithms, and application
-                programming.
-              </p>
-            </div>
-          </section>
-        </div>
-
-        <section className="resume-skills reveal">
-          <h2 className="resume-heading" style={{ border: 'none', marginBottom: '14px', padding: 0 }}>
-            Technical toolkit
-          </h2>
           <p>
-            <strong>Frontend:</strong> React.js · Next.js · HTML5 · CSS3 · JavaScript (ES6+) · Tailwind CSS
-            <br />
-            <strong>Backend:</strong> Node.js · Express.js · NestJS · FastAPI · REST APIs · Authentication (JWT)
-            <br />
-            <strong>Databases:</strong> MongoDB · PostgreSQL · MySQL · Mongoose · Prisma ORM
-            <br />
-            <strong>Programming:</strong> Python · Java · C · C++ · PHP
-            <br />
-            <strong>AI &amp; Search:</strong> RAG · FAISS Vector Retrieval · LLM Integration
-            <br />
-            <strong>Design &amp; DevOps:</strong> Figma · FigJam · Git · GitHub · Docker · Postman · VS Code
+            MCA graduate with practical experience in full-stack web development and UI/UX design
+            through industry internship work and academic projects. Skilled in JavaScript, React.js,
+            Next.js, Node.js, Express.js, NestJS, PostgreSQL, MongoDB, RESTful APIs, authentication,
+            Figma, and Python-based AI semantic retrieval systems.
           </p>
         </section>
 
-        <div className="resume-contact reveal">
-          <a
-            href="https://github.com/Kavi-Priya1309"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button-crystal-glass button-crystal-glass--contact"
-            role="button"
-            aria-label="Visit Kavi Priya Mohan GitHub Profile (opens in new tab)"
-          >
-            <span className="crystal-sheen" aria-hidden="true" />
-            <span className="crystal-glint crystal-glint--tl" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-              </svg>
-            </span>
-            <span className="crystal-glint crystal-glint--br" aria-hidden="true">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-              </svg>
-            </span>
-            <svg
-              className="crystal-icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            <span className="crystal-text">GitHub Profile</span>
-            <span className="crystal-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
+        <section className="dreamy-resume__section" aria-label="Technical Toolkit">
+          <h2 className="dreamy-resume__heading" style={{ borderBottom: 'none', marginBottom: '16px' }}>
+            Technical Toolkit
+          </h2>
+          <div className="dreamy-resume__skills-grid">
+            {verifiedSkillGroups.map((group, idx) => {
+              const isTrailingSpan =
+                verifiedSkillGroups.length % 3 === 1 && idx === verifiedSkillGroups.length - 1;
+              return (
+                <div
+                  key={group.id}
+                  className={`dreamy-resume__skill-box ${
+                    isTrailingSpan ? 'dreamy-resume__skill-box--wide' : ''
+                  }`}
+                >
+                  <h3>
+                    {group.number} · {group.category}
+                  </h3>
+                  <div className="dreamy-pill-wrap">
+                    {group.skills.map((skill) => (
+                      <span key={skill} className="dreamy-tech-chip">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-          <a
-            href="https://www.linkedin.com/in/kavi-priya-mohan-258953281/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button-crystal-glass button-crystal-glass--contact button-crystal-glass--linkedin"
-            role="button"
-            aria-label="Visit Kavi Priya Mohan LinkedIn Profile (opens in new tab)"
-          >
-            <span className="crystal-sheen" aria-hidden="true" />
-            <span className="crystal-glint crystal-glint--tl" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-              </svg>
-            </span>
-            <span className="crystal-glint crystal-glint--br" aria-hidden="true">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8Z" />
-              </svg>
-            </span>
-            <svg
-              className="crystal-icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-            </svg>
-            <span className="crystal-text">LinkedIn Profile</span>
-            <span className="crystal-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        </div>
-      </main>
-    </>
+        <section className="dreamy-resume__section" aria-label="Selected Projects">
+          <div className="dreamy-resume__section-head">
+            <h2 className="dreamy-resume__heading" style={{ borderBottom: 'none', marginBottom: 0 }}>
+              Selected Projects
+            </h2>
+            <Link href="/work" className="dreamy-resume__section-link">
+              <span>Explore Case Studies</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="dreamy-resume__projects-grid">
+            {projectsList.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                className="dreamy-resume__project-card"
+              >
+                <div className="dreamy-resume__project-top">
+                  <span className="dreamy-resume__kicker">
+                    {project.number} · {project.category}
+                  </span>
+                  <ArrowUpRight size={15} className="dreamy-resume__project-arrow" aria-hidden="true" />
+                </div>
+                <h3>{project.shortName}</h3>
+                <p>{project.type}</p>
+                <div className="dreamy-pill-wrap">
+                  {project.tags.slice(0, 4).map((tag) => (
+                    <span key={tag} className="dreamy-tech-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="dreamy-resume__section dreamy-resume__columns"
+          aria-label="Core Strengths and Areas of Interest"
+        >
+          <div className="dreamy-resume__panel">
+            <h2 className="dreamy-resume__heading">Core Strengths</h2>
+            <div className="dreamy-pill-wrap">
+              {verifiedCoreStrengths.map((item) => (
+                <span key={item} className="dreamy-tech-chip">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="dreamy-resume__panel">
+            <h2 className="dreamy-resume__heading">Areas of Interest</h2>
+            <div className="dreamy-pill-wrap">
+              {verifiedAreasOfInterest.map((item) => (
+                <span key={item} className="dreamy-tech-chip">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
-

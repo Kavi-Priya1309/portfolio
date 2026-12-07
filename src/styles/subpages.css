@@ -1,0 +1,1220 @@
+/* ==========================================================================
+   MIDNIGHT ATELIER — DREAMY CREATIVE SUBPAGES (PHASE 3)
+   Shared Editorial Architecture for /about, /work, /work/[slug], /resume,
+   /contact, /_not-found, and error boundary states
+   ========================================================================== */
+
+.dreamy-subpage {
+  position: relative;
+  padding-top: calc(var(--subpage-pad-top) + 12px);
+  padding-bottom: clamp(64px, 7vw, 96px);
+  min-height: calc(100vh - 140px);
+  background:
+    radial-gradient(50% 45% at 85% 8%, rgba(232, 221, 248, 0.45) 0%, transparent 70%),
+    radial-gradient(45% 45% at 10% 60%, rgba(248, 220, 232, 0.38) 0%, transparent 70%);
+}
+
+html.dark .dreamy-subpage,
+body.dark .dreamy-subpage {
+  background:
+    radial-gradient(50% 45% at 85% 8%, rgba(185, 155, 234, 0.14) 0%, transparent 70%),
+    radial-gradient(45% 45% at 10% 60%, rgba(236, 169, 203, 0.08) 0%, transparent 70%);
+}
+
+.dreamy-subpage .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--label-heading-gap);
+  color: var(--accent-primary);
+  font: 600 var(--text-label) var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.dreamy-subpage .label-line {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  opacity: 0.7;
+}
+
+.dreamy-subpage__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 36px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.dreamy-subpage__title {
+  margin: 0;
+  color: var(--text-primary);
+  font: 800 clamp(2.2rem, 4.4vw, 3.85rem) / 1.07 var(--font-display);
+  letter-spacing: -0.032em;
+}
+
+.dreamy-subpage__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(125deg, #7c58b8 0%, #c96d9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .dreamy-subpage__title em,
+body.dark .dreamy-subpage__title em {
+  background: linear-gradient(125deg, #dec9ff 0%, #f5b9d7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dreamy-subpage__lede {
+  margin: 18px 0 0;
+  max-width: 720px;
+  color: var(--text-secondary);
+  font-size: var(--text-lede);
+  line-height: 1.65;
+}
+
+.dreamy-glass-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ==========================================================================
+   1. /about — EDITORIAL PERSONAL STORYTELLING
+   ========================================================================== */
+.dreamy-about-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: clamp(48px, 6vw, 76px);
+}
+
+.dreamy-about-page__prose {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.dreamy-about-page__prose p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.dreamy-about-page__prose strong {
+  color: var(--text-primary);
+}
+
+.dreamy-about-page__quote {
+  margin: 0 0 28px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  color: var(--text-primary);
+  font: 600 clamp(1.15rem, 1.8vw, 1.45rem) / 1.4 var(--font-display);
+}
+
+.dreamy-about-page__quote em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.dreamy-about-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dreamy-about-page__stage {
+  position: sticky;
+  top: 102px;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, var(--surface-card) 0%, rgba(232, 221, 248, 0.52) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+html.dark .dreamy-about-page__stage,
+body.dark .dreamy-about-page__stage {
+  background: linear-gradient(155deg, rgba(48, 34, 68, 0.88) 0%, rgba(26, 17, 40, 0.84) 100%);
+}
+
+.dreamy-about-page__img {
+  width: min(330px, 100%);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 28px rgba(46, 31, 63, 0.16));
+  margin-bottom: 18px;
+}
+
+.dreamy-about-page__stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dreamy-about-page__edu-head {
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   2. /work — INTERACTIVE CURATED GALLERY
+   ========================================================================== */
+.dreamy-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.dreamy-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  color: var(--text-secondary);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.dreamy-filter-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.dreamy-filter-btn.is-active {
+  background: var(--surface-card);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+html.dark .dreamy-filter-btn.is-active,
+body.dark .dreamy-filter-btn.is-active {
+  color: #faf4ff;
+}
+
+.dreamy-subpage .visual-tag {
+  color: #2e1f3f;
+}
+
+html.dark .dreamy-subpage .visual-tag,
+body.dark .dreamy-subpage .visual-tag {
+  color: #faf4ff;
+}
+
+html.dark .button-crystal-glass,
+body.dark .button-crystal-glass {
+  color: #ffffff;
+}
+
+.dreamy-filter-btn span {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  color: var(--accent-primary);
+  font: 600 11px var(--font-mono);
+}
+
+.dreamy-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dreamy-gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.25s var(--ease-dreamy), border-color var(--dur-fast) ease, box-shadow var(--dur-med) ease;
+}
+
+.dreamy-gallery-card:hover {
+  --card-ty: -4px;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.dreamy-gallery-card--featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 26px;
+  align-items: center;
+  padding: 24px;
+}
+
+.dreamy-gallery-card__visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+.dreamy-gallery-card--featured .dreamy-gallery-card__visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  order: 2;
+}
+
+.dreamy-gallery-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 6px 4px;
+}
+
+.dreamy-gallery-card--featured .dreamy-gallery-card__body {
+  padding: 8px;
+}
+
+.dreamy-gallery-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dreamy-gallery-card__num {
+  color: var(--accent-primary);
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.dreamy-gallery-card__cat {
+  color: var(--text-muted);
+  font: 500 11.5px var(--font-mono);
+}
+
+.dreamy-gallery-card__title {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font: 700 clamp(1.25rem, 1.9vw, 1.65rem) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.dreamy-gallery-card__headline {
+  margin: 0 0 10px;
+  color: var(--accent-secondary);
+  font: 600 14.5px var(--font-serif);
+  font-style: italic;
+}
+
+.dreamy-gallery-card__desc {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+
+.dreamy-gallery-card__footer {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dreamy-gallery-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+  font: 700 13.5px var(--font-sans);
+}
+
+/* ==========================================================================
+   3. /work/[slug] — EDITORIAL CASE STUDY BLUEPRINT
+   ========================================================================== */
+.dreamy-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font: 600 13px var(--font-sans);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.dreamy-breadcrumb:hover {
+  transform: translateX(-2px);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.dreamy-case__hero {
+  margin-bottom: 32px;
+}
+
+.dreamy-case__subtitle {
+  margin: 10px 0 0;
+  color: var(--accent-secondary);
+  font: 600 clamp(1.1rem, 1.8vw, 1.45rem) var(--font-serif);
+  font-style: italic;
+}
+
+.dreamy-case__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.dreamy-case__meta-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.dreamy-case__meta-card small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dreamy-case__meta-card strong,
+.dreamy-case__meta-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font: 600 14.5px var(--font-sans);
+}
+
+.dreamy-case__meta-card a:hover {
+  color: var(--accent-primary);
+}
+
+.dreamy-case__stage {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: var(--radius-xl);
+  margin-bottom: 36px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Unified Project Cover Presentation & Case-Study Lightbox */
+.dreamy-cover {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+  aspect-ratio: 16 / 9;
+  background: #1a1127;
+}
+
+.dreamy-cover__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 13, 32, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #faf4ff !important;
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dreamy-cover__img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.55s var(--ease-dreamy);
+}
+
+.dreamy-cover__img.is-loaded {
+  opacity: 1;
+}
+
+.dreamy-work__hero-card:hover .dreamy-cover__img,
+.dreamy-work__card:hover .dreamy-cover__img,
+.dreamy-gallery-card:hover .dreamy-cover__img {
+  transform: scale(1.025);
+}
+
+.dreamy-cover__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 10, 26, 0.14) 0%, transparent 28%, transparent 75%, rgba(16, 10, 26, 0.28) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dreamy-cover__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  color: #faf4ff;
+  background: linear-gradient(135deg, #271a3b 0%, #3a2652 100%);
+}
+
+.dreamy-cover__zoom-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 13, 32, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #faf4ff;
+  font: 600 12px var(--font-mono);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+}
+
+.dreamy-cover__zoom-btn:hover {
+  background: rgba(34, 22, 52, 0.9);
+  transform: translateY(-2px);
+}
+
+.dreamy-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+  background: rgba(12, 7, 20, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dreamy-lightbox__dialog {
+  width: min(1120px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dreamy-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #faf4ff;
+  font: 600 14px var(--font-display);
+}
+
+.dreamy-lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf4ff;
+  font: 600 12.5px var(--font-sans);
+  cursor: pointer;
+}
+
+.dreamy-lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dreamy-lightbox__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  background: #140d20;
+}
+
+.dreamy-lightbox__img {
+  object-fit: cover;
+}
+
+.dreamy-case__body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.dreamy-case__arch-card,
+.dreamy-case__stack-card {
+  padding: var(--card-padding-lg);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.dreamy-case__arch-card h2,
+.dreamy-case__stack-card h2 {
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  font: 700 clamp(1.35rem, 2.2vw, 1.75rem) / 1.2 var(--font-display);
+}
+
+.dreamy-case__arch-card h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.dreamy-case__arch-card p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.dreamy-case__note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.dreamy-case__stack-cta {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dreamy-case__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dreamy-case__pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s var(--ease-dreamy), border-color var(--dur-fast) ease;
+}
+
+.dreamy-case__pager-card:hover {
+  --card-ty: -2px;
+  border-color: var(--border-strong);
+}
+
+.dreamy-case__pager-card--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.dreamy-case__pager-card small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+  font: 600 11.5px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dreamy-case__pager-card strong {
+  color: var(--text-primary);
+  font: 700 1.08rem var(--font-display);
+}
+
+/* ==========================================================================
+   4. /resume — RECRUITER-SCANNABLE & PRINT-READY RESUME
+   ========================================================================== */
+.dreamy-resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dreamy-resume__print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-glass);
+  color: var(--text-primary);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.dreamy-resume__print-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.dreamy-resume__summary {
+  padding: 26px 30px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.dreamy-resume__summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dreamy-resume__summary-top strong {
+  color: var(--text-primary);
+  font: 700 16px var(--font-display);
+}
+
+.dreamy-resume__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--accent-primary);
+  font: 600 13px var(--font-mono);
+}
+
+.dreamy-resume__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dreamy-resume__summary p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.dreamy-resume__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.dreamy-resume__panel {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.dreamy-resume__heading {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font: 700 13px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dreamy-resume__entry + .dreamy-resume__entry {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dreamy-resume__kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--accent-secondary);
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dreamy-resume__entry h3 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font: 700 18px / 1.3 var(--font-display);
+}
+
+.dreamy-resume__org {
+  margin: 0 0 10px;
+  color: var(--accent-primary);
+  font: 600 14px var(--font-sans);
+}
+
+.dreamy-resume__list {
+  margin: 12px 0 14px;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: grid;
+  gap: 6px;
+}
+
+.dreamy-resume__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dreamy-resume__skill-box {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.dreamy-resume__skill-box h3 {
+  margin: 0 0 12px;
+  color: var(--accent-primary);
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dreamy-resume__skill-box--wide {
+  grid-column: 1 / -1;
+}
+
+.dreamy-resume__section + .dreamy-resume__section {
+  margin-top: 30px;
+}
+
+.dreamy-resume__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dreamy-resume__section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  color: var(--accent-primary);
+  font: 600 12.5px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.dreamy-resume__section-link:hover {
+  text-decoration: underline;
+}
+
+.dreamy-resume__projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dreamy-resume__project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-dreamy), border-color var(--dur-fast) ease, box-shadow var(--dur-med) ease;
+}
+
+.dreamy-resume__project-card:hover {
+  --card-ty: -3px;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.dreamy-resume__project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dreamy-resume__project-top .dreamy-resume__kicker {
+  margin-bottom: 0;
+}
+
+.dreamy-resume__project-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.dreamy-resume__project-card:hover .dreamy-resume__project-arrow {
+  color: var(--accent-primary);
+  transform: translate(2px, -2px);
+}
+
+.dreamy-resume__project-card h3 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font: 700 17px / 1.3 var(--font-display);
+}
+
+.dreamy-resume__project-card p {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* ==========================================================================
+   5. /contact — STUDIO INVITE PAGE
+   ========================================================================== */
+.dreamy-contact-page__note {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.dreamy-contact-page__note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   6. /_not-found & error.js — STATUS PAGES
+   ========================================================================== */
+.dreamy-status-page {
+  min-height: calc(100vh - 140px);
+  padding-top: var(--subpage-pad-top);
+  padding-bottom: var(--subpage-pad-bottom);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(50% 50% at 50% 40%, rgba(232, 221, 248, 0.42) 0%, transparent 72%);
+}
+
+html.dark .dreamy-status-page,
+body.dark .dreamy-status-page {
+  background:
+    radial-gradient(50% 50% at 50% 40%, rgba(185, 155, 234, 0.14) 0%, transparent 72%);
+}
+
+.dreamy-status-card {
+  width: min(640px, 100%);
+  padding: clamp(32px, 5vw, 52px);
+  border-radius: var(--radius-xl);
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dreamy-status-card__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dreamy-status-card h1 {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font: 800 clamp(2.1rem, 4.5vw, 3.4rem) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.dreamy-status-card h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.dreamy-status-card p {
+  margin: 0 0 28px;
+  max-width: 480px;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.dreamy-status-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   RESPONSIVE SUBPAGE BREAKPOINTS (1024px, 768px, 430px, 375px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .dreamy-about-page__grid,
+  .dreamy-case__body-grid,
+  .dreamy-resume__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .dreamy-about-page__stage {
+    position: static;
+  }
+
+  .dreamy-gallery-card--featured {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .dreamy-gallery-card--featured .dreamy-gallery-card__visual {
+    order: 0;
+    height: auto;
+  }
+
+  .dreamy-gallery-card__visual .phone-mock,
+  .dreamy-case__stage .phone-mock {
+    left: 26%;
+    bottom: -42px;
+    transform: scale(0.84) rotate(-6deg);
+  }
+
+  .dreamy-case__meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dreamy-resume__skills-grid,
+  .dreamy-resume__projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dreamy-gallery-grid,
+  .dreamy-case__pager,
+  .dreamy-resume__skills-grid,
+  .dreamy-resume__projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dreamy-resume__skill-box--wide {
+    grid-column: auto;
+  }
+
+  .dreamy-case__pager-card--next {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .dreamy-case__stage {
+    height: auto;
+  }
+
+  .dreamy-resume__links a {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .dreamy-case__meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dreamy-resume__panel,
+  .dreamy-resume__summary {
+    padding: 20px;
+  }
+
+  .dreamy-gallery-card__visual .phone-mock,
+  .dreamy-case__stage .phone-mock {
+    left: 18%;
+    bottom: -36px;
+    transform: translateY(20px) scale(0.8) rotate(-5deg);
+  }
+
+  .dreamy-gallery-card__visual .bank-card,
+  .dreamy-case__stage .bank-card {
+    width: 78%;
+    left: 11%;
+    top: 72px;
+    height: 150px;
+  }
+
+  .dreamy-gallery-card__visual .blood-copy,
+  .dreamy-case__stage .blood-copy {
+    font-size: 36px;
+    left: 12%;
+  }
+
+  .dreamy-gallery-card__visual .document-stack,
+  .dreamy-case__stage .document-stack {
+    transform: translate(-50%, -46%) scale(0.86);
+  }
+}
+
+/* ==========================================================================
+   PRINT MEDIA STYLES (Resume Clean Export)
+   ========================================================================== */
+@media print {
+  .site-header,
+  .site-footer,
+  .dark-rays,
+  .page-wash,
+  .skip-link,
+  .atelier-loader,
+  .cursor-dot,
+  .cursor-follower,
+  .cursor-star,
+  .dreamy-resume__actions {
+    display: none !important;
+  }
+
+  .dreamy-resume__links {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 4px;
+  }
+
+  .dreamy-resume__links a,
+  .dreamy-resume__links a:visited {
+    color: #000000 !important;
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .dreamy-resume__links a svg {
+    display: none !important;
+  }
+
+  .dreamy-resume__links a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    color: #333333 !important;
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .dreamy-subpage {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .dreamy-resume__summary,
+  .dreamy-resume__panel,
+  .dreamy-resume__skill-box,
+  .dreamy-resume__project-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    break-inside: avoid;
+  }
+
+  .dreamy-subpage__title,
+  .dreamy-resume__entry h3,
+  .dreamy-resume__project-card h3,
+  .dreamy-resume__heading {
+    color: #000000 !important;
+  }
+
+  .dreamy-subpage__title em {
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+  }
+}

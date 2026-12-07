@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
+import ProjectVisual from '@/components/ui/ProjectVisual';
+import CrystalGlassButton from '@/components/ui/CrystalGlassButton';
 import { projectsDatabase, projectsList } from '@/lib/projectsData';
 
 export function generateStaticParams() {
@@ -40,163 +43,135 @@ export default function ProjectCaseStudyPage({ params }) {
   const project = projectsDatabase[params.slug];
   if (!project) notFound();
 
-  const renderVisual = () => {
-    switch (project.visualType) {
-      case 'phone':
-        return (
-          <>
-            <div className="phone-mock">
-              <div className="phone-top" />
-              <strong>
-                Good morning,<br />Alex
-              </strong>
-              <div className="metric-row">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="chart" />
-            </div>
-            <div className="floating-note">
-              +12.4% <small>health score</small>
-            </div>
-          </>
-        );
-      case 'docs':
-        return (
-          <div className="document-stack" aria-hidden="true">
-            <span>Q</span>
-            <span>≡</span>
-            <span>⌕</span>
-          </div>
-        );
-      case 'blood':
-        return (
-          <>
-            <div className="blood-mark">✚</div>
-            <div className="blood-copy">
-              Every<br />drop<br />counts.
-            </div>
-          </>
-        );
-      case 'card':
-        return (
-          <>
-            <div className="bank-card">
-              <span>atelier</span>
-              <b>€ 12,480.00</b>
-              <small>•••• 2084</small>
-            </div>
-            <div className="coin">✦</div>
-          </>
-        );
-      case 'edu':
-        return (
-          <div
-            className="bank-card"
-            style={{ background: 'linear-gradient(135deg,#364853,#6b8ea4)' }}
-          >
-            <span>educonnect</span>
-            <b>Learn together</b>
-            <small>Academic Hub</small>
-          </div>
-        );
-      case 'bag':
-        return (
-          <div className="shopping-bag" aria-hidden="true">
-            ♡
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
+  const currentIdx = projectsList.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    projectsList[(currentIdx - 1 + projectsList.length) % projectsList.length];
+  const nextProject = projectsList[(currentIdx + 1) % projectsList.length];
 
   return (
-    <main className="project-detail-main section-pad" style={{ paddingTop: '150px' }}>
-      <Link href="/work" className="text-link reveal" style={{ display: 'inline-block', marginBottom: '24px' }}>
-        ← Back to selected work
-      </Link>
+    <main id="top" tabIndex={-1} className="dreamy-subpage section-pad">
+      <div className="container">
+        <Link href="/work" className="dreamy-breadcrumb">
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>Back to selected work</span>
+        </Link>
 
-      <div className="section-label reveal">
-        <span>{project.number}</span>
-        <span className="label-line" />
-        <span>{project.category}</span>
-      </div>
+        <header className="dreamy-case__hero">
+          <div className="section-label">
+            <span>{project.number}</span>
+            <span className="label-line" />
+            <span>{project.category}</span>
+          </div>
 
-      <h1 className="display reveal" style={{ margin: '20px 0', fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}>
-        {project.title}
-      </h1>
+          <h1 className="dreamy-subpage__title">{project.title}</h1>
+          <p className="dreamy-case__subtitle">{project.headline}</p>
+          <p className="dreamy-subpage__lede">{project.desc}</p>
+        </header>
 
-      <p className="hero-intro reveal" style={{ maxWidth: '780px', fontSize: '1.25rem', margin: '0 0 40px' }}>
-        {project.desc}
-      </p>
-
-      <div className="case-meta-grid reveal">
-        <div className="case-meta-item">
-          <small>Role</small>
-          <strong>{project.role}</strong>
-        </div>
-        <div className="case-meta-item">
-          <small>Domain</small>
-          <strong>{project.domain}</strong>
-        </div>
-        <div className="case-meta-item">
-          <small>Timeline</small>
-          <strong>{project.timeline}</strong>
-        </div>
-        <div className="case-meta-item">
-          <small>Code Repository</small>
-          <strong>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              GitHub Profile ↗
-            </a>
-          </strong>
-        </div>
-      </div>
-
-      <div
-        className={`project-visual reveal ${project.visualClass}`}
-        style={{ marginTop: '40px', height: '380px', maxWidth: '900px' }}
-      >
-        <span className="visual-tag">Product preview</span>
-        {renderVisual()}
-      </div>
-
-      <div className="case-details-section reveal">
-        <h2 className="display" style={{ fontSize: 'clamp(1.8rem,3.5vw,3rem)' }}>
-          Technical highlights &amp; <em>architecture.</em>
-        </h2>
-        <p>{project.arch}</p>
-
-        <div className="tech-stack-wrap">
-          <span className="eyebrow" style={{ color: '#a46bb8' }}>
-            Technologies &amp; Tools Used
-          </span>
-          <div className="tech-pill-group">
-            {project.tags.map((tag) => (
-              <span key={tag} className="tech-pill">
-                {tag}
-              </span>
-            ))}
+        <div className="dreamy-case__meta-grid">
+          <div className="dreamy-case__meta-card">
+            <small>Role</small>
+            <strong>{project.role}</strong>
+          </div>
+          <div className="dreamy-case__meta-card">
+            <small>Domain</small>
+            <strong>{project.domain}</strong>
+          </div>
+          <div className="dreamy-case__meta-card">
+            <small>Scope</small>
+            <strong>{project.timeline}</strong>
+          </div>
+          <div className="dreamy-case__meta-card">
+            <small>Code Repository</small>
+            <strong>
+              <a href={project.github} target="_blank" rel="noopener noreferrer">
+                <span>GitHub Profile</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </strong>
           </div>
         </div>
-      </div>
 
-      <div className="case-nav">
-        <Link href="/work" className="button button-dark">
-          ← Back to selected work
-        </Link>
-        <Link href="/contact" className="text-link">
-          Discuss this project <span>↗</span>
-        </Link>
+        <ProjectVisual
+          coverImage={project.coverImage}
+          coverAlt={project.coverAlt}
+          title={project.title}
+          visualClass={project.visualClass}
+          tagLabel={project.type}
+          className="dreamy-case__stage"
+          sizes="(max-width: 768px) 100vw, 1140px"
+          priority
+          expandable
+        />
+
+        <div className="dreamy-case__body-grid">
+          <article className="dreamy-case__arch-card">
+            <h2>
+              Technical highlights &amp; <em>architecture.</em>
+            </h2>
+            <p>{project.arch}</p>
+
+            {project.slug === 'medtrack' && (
+              <p className="dreamy-case__note">
+                <strong>Project vs. Internship Scope:</strong> This case study presents the mobile
+                product stack (Flutter, Node.js, Express.js, PostgreSQL, Prisma, OCR). Full-stack
+                web internship work (React.js, Node.js, Express.js, PostgreSQL) is detailed
+                separately under Experience &amp; Resume.
+              </p>
+            )}
+
+            {project.slug === 'bloodconnect' && (
+              <p className="dreamy-case__note">
+                <strong>Stack &amp; Link Note:</strong> Technology stack aligns provisionally with
+                the project resume record (Next.js, React.js, Node.js, MongoDB, Mongoose, JWT).
+                Repository link currently points to Kavi&apos;s verified GitHub profile.
+              </p>
+            )}
+          </article>
+
+          <aside className="dreamy-case__stack-card">
+            <h2>
+              <Code2 size={18} style={{ verticalAlign: 'text-bottom', marginRight: '8px' }} aria-hidden="true" />
+              Technologies &amp; <em>tools.</em>
+            </h2>
+            <div className="dreamy-pill-wrap">
+              {project.tags.map((tag) => (
+                <span key={tag} className="dreamy-tech-chip">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="dreamy-case__stack-cta">
+              <CrystalGlassButton href="/contact">
+                <span className="crystal-text">Discuss This Project</span>
+                <ArrowUpRight size={15} className="crystal-arrow" aria-hidden="true" />
+              </CrystalGlassButton>
+            </div>
+          </aside>
+        </div>
+
+        <nav className="dreamy-case__pager" aria-label="Project navigation">
+          <Link href={`/work/${prevProject.slug}`} className="dreamy-case__pager-card">
+            <small>
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>Previous · {prevProject.number}</span>
+            </small>
+            <strong>{prevProject.title}</strong>
+          </Link>
+
+          <Link
+            href={`/work/${nextProject.slug}`}
+            className="dreamy-case__pager-card dreamy-case__pager-card--next"
+          >
+            <small>
+              <span>Next · {nextProject.number}</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </small>
+            <strong>{nextProject.title}</strong>
+          </Link>
+        </nav>
       </div>
     </main>
   );
 }
-

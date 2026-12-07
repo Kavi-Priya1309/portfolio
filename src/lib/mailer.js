@@ -15,8 +15,11 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+let cachedTransporter = global.mailerTransporter || null;
+
 /**
- * Creates and configures the Nodemailer SMTP transporter.
+ * Creates and reuses a pooled Nodemailer SMTP transporter with fast timeouts
+ * and IPv4 preference so SMTP dispatch does not stall on DNS or sockets.
  * @returns {nodemailer.Transporter} Configured transporter instance.
  */
 export function createMailerTransport() {
@@ -28,15 +31,28 @@ export function createMailerTransport() {
     throw new Error('SMTP credentials missing: EMAIL_USER and EMAIL_PASS must be configured.');
   }
 
-  return nodemailer.createTransport({
+  if (cachedTransporter) {
+    return cachedTransporter;
+  }
+
+  cachedTransporter = nodemailer.createTransport({
+    pool: true,
+    maxConnections: 3,
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
     port: parseInt(process.env.EMAIL_PORT || '465', 10),
     secure: process.env.EMAIL_SECURE === 'true' || String(process.env.EMAIL_PORT) === '465',
+    family: 4,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 10000,
     auth: {
       user,
       pass,
     },
   });
+
+  global.mailerTransporter = cachedTransporter;
+  return cachedTransporter;
 }
 
 /**

@@ -148,54 +148,36 @@ export async function POST(request) {
       );
     }
 
-    // 7. Attempt email delivery via Nodemailer
-    let emailDelivered = false;
-    let emailErrorMsg = null;
+    // 7. Dispatch email asynchronously after persisting to MongoDB so UI responds fast
+    sendContactNotification({ name, email, subject, message })
+      .then(async () => {
+        await Contact.findByIdAndUpdate(savedContact._id, {
+          emailStatus: 'sent',
+          emailSentAt: new Date(),
+        });
+      })
+      .catch(async (mailError) => {
+        const emailErrorMsg = mailError?.message || 'SMTP delivery failed';
+        console.error('Nodemailer delivery error:', emailErrorMsg);
+        try {
+          await Contact.findByIdAndUpdate(savedContact._id, {
+            emailStatus: 'failed',
+            emailError: String(emailErrorMsg).slice(0, 500),
+          });
+        } catch (updateError) {
+          console.error('Error updating contact emailStatus:', updateError.message);
+        }
+      });
 
-    try {
-      await sendContactNotification({ name, email, subject, message });
-      emailDelivered = true;
-    } catch (mailError) {
-      emailErrorMsg = mailError.message || 'SMTP delivery failed';
-      console.error('Nodemailer delivery error:', emailErrorMsg);
-    }
-
-    // 8. Update database record with final email delivery status
-    try {
-      if (emailDelivered) {
-        savedContact.emailStatus = 'sent';
-        savedContact.emailSentAt = new Date();
-      } else {
-        savedContact.emailStatus = 'failed';
-        savedContact.emailError = emailErrorMsg ? emailErrorMsg.slice(0, 500) : 'Unknown error';
-      }
-      await savedContact.save();
-    } catch (updateError) {
-      console.error('Error updating contact emailStatus:', updateError.message);
-    }
-
-    // 9. Return visitor response
-    if (emailDelivered) {
-      return NextResponse.json(
-        {
-          success: true,
-          emailDelivered: true,
-          message: 'Your message has been sent successfully. Thank you!',
-        },
-        { status: 200 }
-      );
-    } else {
-      // Message was safely recorded in MongoDB, but SMTP delivery failed
-      return NextResponse.json(
-        {
-          success: true,
-          emailDelivered: false,
-          message:
-            'Your message has been received and saved. Note: notification dispatch experienced a delay, but your inquiry is securely recorded.',
-        },
-        { status: 200 }
-      );
-    }
+    // 8. Return immediate success once persisted
+    return NextResponse.json(
+      {
+        success: true,
+        emailQueued: true,
+        message: 'Your message has been sent successfully. Thank you!',
+      },
+      { status: 200 }
+    );
   } catch (serverError) {
     console.error('Unexpected contact route error:', serverError.message);
     return NextResponse.json(
